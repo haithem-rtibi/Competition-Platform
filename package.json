@@ -37,7 +37,7 @@
     "clean": "turbo run clean"
   },
   "devDependencies": {
-    "prettier": "^3.5.3",
+    "prettier": "^3.10.3",
     "turbo": "^2.11.7",
     "typescript": "^5.8.2"
   }
