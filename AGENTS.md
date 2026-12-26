@@ -10,10 +10,10 @@ Every agent MUST strictly adhere to these instructions across all execution sess
 
 Before making any architectural, database, UI, UX, security, or implementation changes, every agent MUST read:
 
-1. **`goal.md`** — The current v1 product, functional, and UX source of truth.
-2. **`implementation_plan.md`** — The approved technical design document (when present for the active milestone).
+1. **`goal.md`** — Local-only v1 product, functional, and UX spec (when present on disk; gitignored).
+2. **`implementation_plan.md`** — Local approved technical design document (when present for the active milestone).
 3. **`AGENTS.md`** — This permanent operational rules file.
-4. **The specific phase file** — Located in `docs/phases/PHASE-XX-*.md` when working within phased v1 milestones.
+4. **The specific phase file** — Local-only files in `docs/phases/PHASE-XX-*.md` (when present on disk; gitignored).
 
 If any ambiguity arises:
 - `goal.md` defines what the product must do.

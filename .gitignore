@@ -26,6 +26,10 @@ supabase/.temp
 # OpenCode / AI local caches
 .opencode/cache
 
+# Local-only internal specs and phase checklists (kept on PC, not pushed)
+goal.md
+docs/phases/
+
 # Logs
 npm-debug.log*
 yarn-debug.log*

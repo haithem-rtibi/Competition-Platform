@@ -20,7 +20,7 @@ Before starting, ensure you have free accounts on:
 1. [GitHub](https://github.com)
 2. [Supabase](https://supabase.com)
 3. [Cloudflare](https://cloudflare.com)
-4. Local tools installed: `node >= 20`, `pnpm >= 9`, and `git`.
+4. Local tools installed: `node >= 20`, `pnpm >= 11`, and `git`.
 
 ---
 
