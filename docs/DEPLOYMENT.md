@@ -30,8 +30,8 @@ Before starting, ensure you have free accounts on:
 2. Click **Fork** to create a copy under your personal account or university organization.
 3. Clone your fork locally:
    ```bash
-   git clone https://github.com/your-org/competition-platform.git
-   cd competition-platform
+   git clone https://github.com/haithem-rtibi/Competition-Platform.git
+   cd Competition-Platform
    pnpm install
    ```
 

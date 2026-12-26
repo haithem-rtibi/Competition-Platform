@@ -2,7 +2,9 @@
 
 > A production-grade, reusable, open-source competition and hackathon platform designed for universities, student clubs, and tech organizations. Built with Next.js 16 App Router, React 19, Turborepo, and Supabase PostgreSQL + RLS — deployable to Cloudflare Workers with zero VPS costs.
 
+[![CI](https://github.com/haithem-rtibi/Competition-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/haithem-rtibi/Competition-Platform/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149eca)](https://react.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%20%2B%20RLS-3ECF8E)](https://supabase.com/)
@@ -58,7 +60,7 @@ Competition-Platform/
 ### 1. Clone & Install
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/haithem-rtibi/Competition-Platform.git
 cd Competition-Platform
 pnpm install
 ```
@@ -176,4 +178,4 @@ We are actively building **`v2.0.0-beta.1`** to evolve Competition Platform from
 
 ## 📄 License
 
-See the repository `LICENSE` file for licensing details.
+This project is licensed under the [MIT License](LICENSE).
