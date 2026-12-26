@@ -1,0 +1,35 @@
+{
+  "name": "competition-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Open-source competition, hackathon, and flexible judging platform built with Next.js 16, React 19, Turborepo, and Supabase PostgreSQL + RLS.",
+  "keywords": [
+    "hackathon",
+    "competition",
+    "judging",
+    "ctf",
+    "nextjs",
+    "supabase",
+    "cloudflare-workers",
+    "open-source",
+    "turborepo"
+  ],
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=11.0.0"
+  },
+  "packageManager": "pnpm@11.18.0",
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "clean": "turbo run clean"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.3",
+    "turbo": "^2.11.7",
+    "typescript": "^5.8.2"
+  }
+}
