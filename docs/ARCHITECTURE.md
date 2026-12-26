@@ -132,7 +132,7 @@ SET search_path = public, pg_temp;
 to eliminate search-path injection vulnerabilities.
 
 ### Granular RLS Default-Deny
-All 17 PostgreSQL tables have Row Level Security enabled. Unauthenticated or unauthorized queries to private tables return empty sets or permission errors.
+All PostgreSQL tables have Row Level Security enabled. Unauthenticated or unauthorized queries to private tables return empty sets or permission errors.
 
 ---
 
