@@ -2,6 +2,15 @@
   "name": "competition-platform",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/haithem-rtibi/Competition-Platform.git"
+  },
+  "homepage": "https://github.com/haithem-rtibi/Competition-Platform#readme",
+  "bugs": {
+    "url": "https://github.com/haithem-rtibi/Competition-Platform/issues"
+  },
   "description": "Open-source competition, hackathon, and flexible judging platform built with Next.js 16, React 19, Turborepo, and Supabase PostgreSQL + RLS.",
   "keywords": [
     "hackathon",
