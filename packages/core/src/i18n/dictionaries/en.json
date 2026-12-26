@@ -1,0 +1,88 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "edit": "Edit",
+    "back": "Back",
+    "search": "Search",
+    "actions": "Actions",
+    "status": "Status"
+  },
+  "nav": {
+    "home": "Home",
+    "rules": "Rules",
+    "announcements": "Announcements",
+    "teams": "Teams",
+    "leaderboard": "Leaderboard",
+    "register": "Register Team",
+    "login": "Login",
+    "logout": "Logout",
+    "leaderDashboard": "Leader Portal",
+    "adminDashboard": "Admin Dashboard"
+  },
+  "registration": {
+    "title": "Register Team",
+    "subtitle": "Create an account for the team leader and register your team.",
+    "leaderName": "Leader Full Name",
+    "leaderEmail": "Leader Email Address",
+    "password": "Password",
+    "teamName": "Team Name",
+    "submit": "Complete Registration",
+    "closed": "Registration is currently closed.",
+    "deadlinePassed": "Registration deadline has passed.",
+    "pendingMessage": "Your registration has been submitted and is pending administrator confirmation."
+  },
+  "team": {
+    "leader": "Leader",
+    "members": "Team Members",
+    "memberCount": "{count} / {max} members",
+    "full": "FULL",
+    "addMember": "Add Member",
+    "editMember": "Edit Member",
+    "removeMember": "Remove Member",
+    "removeConfirm": "Are you sure you want to remove this member?",
+    "noMembers": "No members added yet.",
+    "capacityReached": "Maximum team capacity reached."
+  },
+  "submission": {
+    "title": "Project Submission",
+    "githubUrl": "GitHub Repository URL",
+    "documentation": "Project Documentation (.md)",
+    "uploadDoc": "Upload Markdown Document",
+    "submit": "Submit Project",
+    "submitted": "Submitted",
+    "pending": "Pending Submission",
+    "deadlinePassed": "Submission deadline has passed.",
+    "preview": "Markdown Preview"
+  },
+  "admin": {
+    "title": "Competition Operations",
+    "overview": "Overview",
+    "teams": {
+      "title": "Teams Management",
+      "moveMember": "Move Member",
+      "moveTo": "Move to team",
+      "movedSuccess": "Member moved successfully",
+      "dropRejected": "Team is full. Move rejected."
+    },
+    "registrations": {
+      "title": "Registrations Queue",
+      "confirm": "Confirm",
+      "reject": "Reject",
+      "reopen": "Reopen"
+    },
+    "scoring": {
+      "title": "Evaluation & Scoring",
+      "criteria": "Evaluation Criteria",
+      "submitScore": "Submit Score"
+    },
+    "leaderboard": {
+      "title": "Leaderboard Configuration",
+      "winnerCount": "Number of Winners"
+    }
+  }
+}
