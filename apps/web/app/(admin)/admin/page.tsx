@@ -1,13 +1,9 @@
-import React from 'react';
+
 import Link from 'next/link';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { FormattedDate } from '@/components/common/client-date';
 import {
   Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
   Badge,
   Button,
 } from '@competition/ui';
@@ -22,8 +18,6 @@ import {
   Shield,
   Activity,
   Calendar,
-  AlertTriangle,
-  CheckCircle2,
 } from 'lucide-react';
 import { CountdownTimer } from '@/components/public/countdown-timer';
 

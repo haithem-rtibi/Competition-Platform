@@ -11,7 +11,6 @@ import {
   Loader2,
   Save,
   Globe,
-  SlidersHorizontal,
 } from 'lucide-react';
 import { AdminHelp } from './admin-help';
 

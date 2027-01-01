@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '../../../lib/supabase-server';
 import { LoginForm } from '../../../components/public/login-form';
 

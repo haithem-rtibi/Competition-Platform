@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '../../../lib/supabase-server';
 import { AnnouncementsList, type AnnouncementItem } from '../../../components/public/announcements-list';
 import { Bell } from 'lucide-react';

@@ -1,4 +1,4 @@
-import React from 'react';
+
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getServerSupabase } from '@/lib/supabase-server';
@@ -11,11 +11,9 @@ import {
   UploadCloud,
   CheckCircle2,
   Clock,
-  AlertTriangle,
   XCircle,
   ArrowRight,
   ShieldAlert,
-  Sparkles,
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';

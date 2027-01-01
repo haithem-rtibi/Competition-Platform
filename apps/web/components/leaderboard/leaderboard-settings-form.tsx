@@ -20,8 +20,6 @@ import {
   Sliders,
   CheckCircle2,
   AlertCircle,
-  Eye,
-  EyeOff,
   Medal,
   Users,
   Hash,

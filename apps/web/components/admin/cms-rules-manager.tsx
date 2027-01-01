@@ -20,13 +20,11 @@ import {
   DialogFooter,
 } from '@competition/ui';
 import {
-  BookOpen,
   Plus,
   Edit2,
   Trash2,
   CheckCircle2,
   AlertCircle,
-  Loader2,
   Eye,
   EyeOff,
 } from 'lucide-react';

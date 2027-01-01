@@ -1,6 +1,6 @@
 # 🏆 Competition Platform
 
-> A production-grade, reusable, open-source competition and hackathon platform designed for universities, student clubs, and tech organizations. Built with Next.js 16 App Router, React 19, Turborepo, and Supabase PostgreSQL + RLS — deployable to Cloudflare Workers with zero VPS costs.
+> A reusable, open-source competition and hackathon platform designed for universities, student clubs, and tech organizations. Built with Next.js 16 App Router, React 19, Turborepo, and Supabase PostgreSQL + RLS — designed for Cloudflare Workers deployment (verified locally & in CI; live demo coming soon).
 
 [![CI](https://github.com/haithem-rtibi/Competition-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/haithem-rtibi/Competition-Platform/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](CHANGELOG.md)
@@ -8,7 +8,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16.4-black)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19-149eca)](https://react.dev/)
 [![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%20%2B%20RLS-3ECF8E)](https://supabase.com/)
-[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20Ready-F38020)](https://workers.cloudflare.com/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers%20Adapter-F38020)](https://workers.cloudflare.com/)
 [![v2 Roadmap](https://img.shields.io/badge/v2.0--beta-in%20development-purple.svg)](#-roadmap-competition-platform-v20-in-development)
 
 ---
@@ -25,7 +25,7 @@
 - **Drag-and-Drop Roster Board**: Interactive `@dnd-kit` administrative team board with live transfers, capacity enforcement, and accessible keyboard/modal fallbacks.
 - **Dynamic Multi-Criteria Scoring & Adaptive Podium**: Weighted criteria, idempotent atomic score updates, qualitative judge feedback, and adaptive display for 1, 3, 5, or custom winner counts with server-enforced score visibility.
 - **Built-in Brand CMS & Feature Flags**: Custom theme colors, SVG logo sanitization, rules, announcements, organizing committee profiles, custom submission fields, and feature toggles editable straight from `/admin`.
-- **Zero-VPS Serverless Deployment**: Ready for Cloudflare Workers via `@opennextjs/cloudflare` + Supabase managed PostgreSQL.
+- **Zero-VPS Serverless Deployment**: Built with `@opennextjs/cloudflare` + Supabase managed PostgreSQL (local & CI verified; configure Upstash Redis REST env vars for distributed edge rate limiting).
 
 ---
 

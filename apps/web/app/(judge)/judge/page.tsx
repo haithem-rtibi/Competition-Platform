@@ -1,7 +1,7 @@
-import React from 'react';
+
 import { getServerSupabase } from '@/lib/supabase-server';
 import { JudgeQueueView, type ProjectQueueItem } from '@/components/judge/judge-queue-view';
-import { Gavel, Clock, CheckCircle2, Shield } from 'lucide-react';
+import { Gavel, } from 'lucide-react';
 import type { ReviewMode } from '@competition/core';
 
 export const dynamic = 'force-dynamic';

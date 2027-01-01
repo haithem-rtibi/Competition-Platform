@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import {
   Card,
@@ -22,10 +22,7 @@ import {
   Clock,
   ExternalLink,
   Search,
-  Filter,
   AlertTriangle,
-  FileText,
-  Layers,
   ArrowRight,
   EyeOff,
 } from 'lucide-react';

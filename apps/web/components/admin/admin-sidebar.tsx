@@ -16,7 +16,6 @@ import {
   Bell,
   Settings,
   Calendar,
-  Clock,
   ListPlus,
   ToggleLeft,
   ShieldAlert,

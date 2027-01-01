@@ -33,8 +33,6 @@ import {
   UserPlus,
   Eye,
   EyeOff,
-  Sparkles,
-  Shield,
 } from 'lucide-react';
 
 export interface QueueTeamItem {

@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '../../../lib/supabase-server';
 import { RulesList, type RuleItem } from '../../../components/public/rules-list';
 import { BookOpen } from 'lucide-react';

@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { useDraggable } from '@dnd-kit/core';
 import { Card, Button, Badge } from '@competition/ui';
 import { GripVertical, Crown, ArrowRightLeft, Trash2, Lock } from 'lucide-react';
@@ -67,6 +66,7 @@ export function MemberItem({
           {member.isLeader ? (
             <div
               className="p-0.5 mt-0.5 text-amber-600 shrink-0 cursor-default"
+              role="img"
               title="Team Leader (Locked to this team)"
               aria-label="Team Leader - Cannot be moved"
             >

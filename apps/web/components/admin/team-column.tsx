@@ -1,13 +1,7 @@
 'use client';
 
-import React from 'react';
 import { useDroppable } from '@dnd-kit/core';
 import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardContent,
-  CardFooter,
   Badge,
   Button,
 } from '@competition/ui';
@@ -16,11 +10,8 @@ import {
   Users,
   AlertTriangle,
   Plus,
-  MoreVertical,
   CheckCircle,
-  XCircle,
   Edit2,
-  Trash2,
 } from 'lucide-react';
 
 export interface BoardTeam {

@@ -1,8 +1,7 @@
 'use client';
 
-import React from 'react';
 import { Card, Badge } from '@competition/ui';
-import { GripVertical, User, Crown } from 'lucide-react';
+import { GripVertical, Crown } from 'lucide-react';
 
 interface DragOverlayItemProps {
   fullName: string;

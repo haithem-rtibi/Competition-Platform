@@ -46,10 +46,10 @@ describe('Leader Registration Flow & Rollback Compensation', () => {
   };
 
   function setupTableMocks(overrides?: {
-    comp?: any;
-    settings?: any;
+    comp?: typeof defaultComp | null;
+    settings?: Partial<typeof defaultSettings> | null;
     teamCount?: number;
-    existingTeam?: any;
+    existingTeam?: { id: string } | null;
     attemptId?: string;
   }) {
     const comp = overrides?.comp !== undefined ? overrides.comp : defaultComp;
@@ -83,7 +83,7 @@ describe('Leader Registration Flow & Rollback Compensation', () => {
 
       if (tableName === 'teams') {
         return {
-          select: vi.fn((_cols: string, opts?: any) => {
+          select: vi.fn((_cols: string, opts?: { count?: string; head?: boolean }) => {
             if (opts?.count === 'exact') {
               return {
                 eq: vi.fn().mockResolvedValue({ count: teamCount, error: null }),

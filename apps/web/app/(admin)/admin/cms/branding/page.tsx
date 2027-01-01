@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '@/lib/supabase-server';
 import { CmsBrandingForm } from '@/components/admin/cms-branding-form';
 import { Palette } from 'lucide-react';

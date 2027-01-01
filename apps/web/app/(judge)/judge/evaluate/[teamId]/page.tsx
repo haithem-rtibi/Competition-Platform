@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { notFound, redirect } from 'next/navigation';
 import { getServerSupabase } from '@/lib/supabase-server';
 import {

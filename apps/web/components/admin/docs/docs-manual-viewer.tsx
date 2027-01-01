@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, } from 'react';
 import Link from 'next/link';
-import { Input, Badge, Button } from '@competition/ui';
+import { Input, Badge, } from '@competition/ui';
 import {
   BookMarked,
   Search,
@@ -15,17 +15,11 @@ import {
   UserCog,
   Code2,
   CheckCircle,
-  FileText,
-  Shield,
-  Layers,
-  Database,
   ExternalLink,
-  Sparkles,
 } from 'lucide-react';
 import {
   ADMIN_OPS_CHAPTERS,
   DEV_TECH_CHAPTERS,
-  type DocChapter,
 } from './docs-data';
 
 export function DocsManualViewer() {

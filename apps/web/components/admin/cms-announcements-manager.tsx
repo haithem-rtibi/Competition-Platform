@@ -21,16 +21,12 @@ import {
   DialogFooter,
 } from '@competition/ui';
 import {
-  Bell,
   Plus,
   Edit2,
   Trash2,
   CheckCircle2,
   AlertCircle,
   AlertTriangle,
-  Loader2,
-  Eye,
-  EyeOff,
 } from 'lucide-react';
 
 export interface AnnouncementItem {

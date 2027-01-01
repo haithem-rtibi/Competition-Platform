@@ -3,8 +3,6 @@ import {
   moveMemberAction,
   confirmTeamAction,
   rejectTeamAction,
-  reopenTeamAction,
-  renameTeamAction,
   updateCmsPageAction,
   updateLeaderPasswordAction,
   adminCreateTeamAndLeaderAction,

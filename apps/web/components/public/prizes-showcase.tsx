@@ -1,4 +1,4 @@
-import React from 'react';
+
 import type { CmsPrizeItem } from '@competition/core';
 import { Card, Badge } from '@competition/ui';
 import { Trophy, Award, Medal, Sparkles } from 'lucide-react';

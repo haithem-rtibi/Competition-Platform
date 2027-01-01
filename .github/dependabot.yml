@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 2
+    ignore:
+      # Zod v4 introduces breaking API changes; migrate intentionally on a dedicated PR
+      - dependency-name: "zod"
+        update-types: ["version-update:semver-major"]
     groups:
       npm-dependencies:
         patterns:

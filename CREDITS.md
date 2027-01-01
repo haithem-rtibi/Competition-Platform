@@ -39,6 +39,7 @@
 | `vitest` | Unit and integration testing framework | MIT | https://vitest.dev |
 | `@opennextjs/cloudflare` | OpenNext adapter for Cloudflare Workers deployment | MIT | https://opennext.js.org/cloudflare |
 | `prettier` | Consistent code formatting | MIT | https://prettier.io |
+| `@biomejs/biome` | Fast Rust-based monorepo linter & code quality gate | MIT / Apache-2.0 | https://biomejs.dev |
 | `autoprefixer` / `postcss` | CSS post-processing pipeline | MIT | https://postcss.org |
 
 ---

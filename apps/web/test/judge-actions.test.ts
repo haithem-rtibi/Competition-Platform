@@ -1,11 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
-  createJudgeAction,
-  deleteJudgeAction,
-  updateReviewSettingsAction,
   claimSubmissionAction,
   releaseSubmissionAction,
-  submitEvaluationAction,
 } from '../lib/actions/judge';
 import { createJudgeSchema, reviewSettingsSchema, submitEvaluationSchema } from '@competition/core';
 

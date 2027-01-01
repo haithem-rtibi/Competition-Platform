@@ -1,4 +1,4 @@
-import React from 'react';
+
 import Link from 'next/link';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { LeaderboardSettingsForm } from '@/components/leaderboard/leaderboard-settings-form';

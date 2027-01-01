@@ -18,7 +18,7 @@ import {
   DialogDescription,
   DialogFooter,
 } from '@competition/ui';
-import { ListPlus, Plus, Trash2, CheckCircle2, AlertCircle, Loader2 } from 'lucide-react';
+import { Plus, Trash2, CheckCircle2, AlertCircle, } from 'lucide-react';
 import { AdminHelp } from './admin-help';
 
 export interface FieldItem {

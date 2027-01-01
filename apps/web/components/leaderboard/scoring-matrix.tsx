@@ -1,10 +1,9 @@
 'use client';
 
-import React, { useState, useTransition, useMemo } from 'react';
+import { useState, useTransition, useMemo } from 'react';
 import {
   Input,
   Button,
-  Badge,
   Textarea,
   Dialog,
   DialogContent,
