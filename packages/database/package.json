@@ -14,11 +14,11 @@
   },
   "dependencies": {
     "@competition/core": "workspace:*",
-    "@supabase/ssr": "^0.5.2",
-    "@supabase/supabase-js": "^2.49.1"
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0"
   },
   "devDependencies": {
-    "@types/node": "^22.13.9",
-    "typescript": "^5.8.2"
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
   }
 }
