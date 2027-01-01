@@ -1,6 +1,6 @@
 # Contributing to Competition Platform
 
-Thank you for your interest in contributing to **Competition Platform**! This project is an open-source, production-grade tournament and hackathon management platform engineered for universities, developer communities, and innovation challenges.
+Thank you for your interest in contributing to **Competition Platform**! This project is an open-source tournament and hackathon management platform engineered for universities, developer communities, and innovation challenges.
 
 We welcome contributions from engineers, designers, security auditors, and technical writers.
 

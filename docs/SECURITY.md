@@ -49,7 +49,8 @@ The platform follows a **Security-First, Defense-in-Depth** and **Zero-Trust** a
 
 ### 3.1 Perimeter & Abuse Prevention
 - **Cryptographic CAPTCHA**: Invisible Cloudflare Turnstile challenges protect critical public endpoints (registration, authentication) from automated credential stuffing and bot spam.
-- **Sliding-Window Rate Limiting**: In-memory rate limiters enforce strict attempt budgets per IP and action, mitigating brute-force vectors and denial-of-service attempts.
+- **Edge-Safe Distributed Rate Limiting**: Supports Upstash Redis REST API (`UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`) via atomic `INCR` + `PEXPIRE NX` pipelines for consistent enforcement across serverless isolates (with optional `RATE_LIMIT_FAIL_CLOSED=true`). Falls back to a timer-free, bounded memory store in local development/tests and emits a startup warning if Redis is unset in production.
+- **Trusted Client IP Extraction**: Always validates IPv4/IPv6 syntax and trusts `cf-connecting-ip` behind Cloudflare. Spoofable `x-forwarded-for` / `x-real-ip` headers are ignored unless `TRUST_PROXY_HEADERS=true` is explicitly configured by the operator.
 - **Modern HTTP Security Headers**: Edge headers enforce strict transport security (`HSTS`), clickjacking prevention (`X-Frame-Options: DENY`), MIME sniffing protection (`X-Content-Type-Options: nosniff`), and fine-grained `Content-Security-Policy` directives.
 
 ### 3.2 Authentication & Identity Derivation
