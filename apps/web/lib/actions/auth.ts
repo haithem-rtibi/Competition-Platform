@@ -3,7 +3,7 @@
 import { leaderRegistrationSchema, loginSchema, type LeaderRegistrationInput } from '@competition/core';
 import { getServerSupabase, getAdminSupabase } from '../supabase-server';
 import { verifyTurnstileToken } from '../turnstile';
-import { checkRateLimit, RATE_LIMIT_CONFIGS, getClientIp } from '../security/rate-limit';
+import { checkRateLimitAsync, RATE_LIMIT_CONFIGS, getClientIp } from '../security/rate-limit';
 
 export interface RegisterLeaderState {
   success: boolean;
@@ -30,7 +30,7 @@ export async function handleRegisterLeader(
 ): Promise<RegisterLeaderState> {
   // 0. Rate limiting enforcement (5 attempts per IP per 10 minutes)
   const clientIp = input.clientIp || (await getClientIp());
-  const rateLimit = checkRateLimit(
+  const rateLimit = await checkRateLimitAsync(
     `register:${clientIp}`,
     RATE_LIMIT_CONFIGS.REGISTRATION.limit,
     RATE_LIMIT_CONFIGS.REGISTRATION.windowMs
@@ -341,7 +341,7 @@ export async function loginAction(
 
   // Rate limiting check (10 attempts per IP per 5 minutes)
   const clientIp = await getClientIp();
-  const rateLimit = checkRateLimit(
+  const rateLimit = await checkRateLimitAsync(
     `login:${clientIp}`,
     RATE_LIMIT_CONFIGS.LOGIN.limit,
     RATE_LIMIT_CONFIGS.LOGIN.windowMs

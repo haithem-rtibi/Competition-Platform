@@ -6,6 +6,7 @@ export interface RateLimitResult {
   resetTime: number;
   retryAfterSeconds: number;
   limit: number;
+  backend: 'upstash-redis' | 'memory';
 }
 
 interface RateLimitBucket {
@@ -13,31 +14,15 @@ interface RateLimitBucket {
   resetTime: number;
 }
 
-// In-memory sliding window store
-const rateLimitStore = new Map<string, RateLimitBucket>();
+const MAX_MEMORY_BUCKETS = 1_000;
+const REDIS_TIMEOUT_MS = 2_500;
 
-// Interval cleanup to prevent unbounded memory usage (every 5 minutes)
-let cleanupInterval: ReturnType<typeof setInterval> | null = null;
-
-function ensureCleanup() {
-  if (cleanupInterval === null && typeof setInterval !== 'undefined') {
-    cleanupInterval = setInterval(() => {
-      const now = Date.now();
-      for (const [key, bucket] of rateLimitStore.entries()) {
-        if (now > bucket.resetTime) {
-          rateLimitStore.delete(key);
-        }
-      }
-    }, 5 * 60 * 1000);
-    // Unref timer if running in Node.js to allow graceful exit
-    if (typeof cleanupInterval === 'object' && 'unref' in cleanupInterval) {
-      cleanupInterval.unref();
-    }
-  }
-}
+// Local dev / test fallback store (edge-safe: zero setInterval timers, bounded lazy eviction)
+const memoryStore = new Map<string, RateLimitBucket>();
+let hasWarnedMissingRedis = false;
 
 /**
- * Standard rate limiting configurations (Phase 06 §3)
+ * Standard rate limiting configurations.
  */
 export const RATE_LIMIT_CONFIGS = {
   REGISTRATION: {
@@ -57,32 +42,107 @@ export const RATE_LIMIT_CONFIGS = {
   },
 } as const;
 
+function evictExpiredBuckets(now: number): void {
+  if (memoryStore.size < MAX_MEMORY_BUCKETS) return;
+  for (const [k, bucket] of memoryStore.entries()) {
+    if (now >= bucket.resetTime) {
+      memoryStore.delete(k);
+    }
+  }
+  // Hard cap protection if all buckets are still active
+  if (memoryStore.size >= MAX_MEMORY_BUCKETS) {
+    const oldestKey = memoryStore.keys().next().value;
+    if (oldestKey !== undefined) {
+      memoryStore.delete(oldestKey);
+    }
+  }
+}
+
+function getUpstashConfig(): { url: string; token: string } | null {
+  const url = process.env.UPSTASH_REDIS_REST_URL?.trim();
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN?.trim();
+  if (!url || !token) return null;
+  return { url: url.replace(/\/+$/, ''), token };
+}
+
 /**
- * Check rate limit for an action identifier (e.g. IP address or teamId).
+ * Distributed atomic rate limiter using Upstash Redis REST pipeline.
+ * Works identically on Cloudflare Workers, Vercel Edge, and Node.js with zero TCP pools.
  */
-export function checkRateLimit(
+async function checkUpstashRateLimit(
+  config: { url: string; token: string },
   key: string,
   limit: number,
   windowMs: number
-): RateLimitResult {
-  ensureCleanup();
-  const now = Date.now();
-  const bucket = rateLimitStore.get(key);
+): Promise<RateLimitResult> {
+  const redisKey = `rl:${key}`;
+  const response = await fetch(`${config.url}/pipeline`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${config.token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify([
+      ['INCR', redisKey],
+      ['PEXPIRE', redisKey, String(windowMs), 'NX'],
+      ['PTTL', redisKey],
+    ]),
+    signal: AbortSignal.timeout(REDIS_TIMEOUT_MS),
+    cache: 'no-store',
+  });
 
-  if (!bucket || now >= bucket.resetTime) {
-    // New or expired window
-    const resetTime = now + windowMs;
-    rateLimitStore.set(key, { count: 1, resetTime });
+  if (!response.ok) {
+    throw new Error(`Upstash Redis responded with HTTP ${response.status}`);
+  }
+
+  const results = (await response.json()) as Array<{ result?: number; error?: string }>;
+  const count = Number(results[0]?.result ?? 0);
+  const ttlMs = Number(results[2]?.result ?? windowMs);
+  const safeTtlMs = ttlMs > 0 ? ttlMs : windowMs;
+  const resetTime = Date.now() + safeTtlMs;
+
+  if (count > limit) {
     return {
-      success: true,
-      remaining: limit - 1,
+      success: false,
+      remaining: 0,
       resetTime,
-      retryAfterSeconds: 0,
+      retryAfterSeconds: Math.max(1, Math.ceil(safeTtlMs / 1000)),
       limit,
+      backend: 'upstash-redis',
     };
   }
 
-  // Active window
+  return {
+    success: true,
+    remaining: Math.max(0, limit - count),
+    resetTime,
+    retryAfterSeconds: 0,
+    limit,
+    backend: 'upstash-redis',
+  };
+}
+
+/**
+ * Bounded, timer-free in-memory rate limit fallback for local development and tests.
+ */
+export function checkRateLimit(key: string, limit: number, windowMs: number): RateLimitResult {
+  const now = Date.now();
+  const bucket = memoryStore.get(key);
+
+  if (!bucket || now >= bucket.resetTime) {
+    evictExpiredBuckets(now);
+    const resetTime = now + windowMs;
+    memoryStore.set(key, { count: 1, resetTime });
+    return {
+      success: true,
+      remaining: Math.max(0, limit - 1),
+      resetTime,
+      retryAfterSeconds: 0,
+      limit,
+      backend: 'memory',
+    };
+  }
+
   if (bucket.count >= limit) {
     const retryAfterSeconds = Math.max(1, Math.ceil((bucket.resetTime - now) / 1000));
     return {
@@ -91,41 +151,100 @@ export function checkRateLimit(
       resetTime: bucket.resetTime,
       retryAfterSeconds,
       limit,
+      backend: 'memory',
     };
   }
 
   bucket.count += 1;
   return {
     success: true,
-    remaining: limit - bucket.count,
+    remaining: Math.max(0, limit - bucket.count),
     resetTime: bucket.resetTime,
     retryAfterSeconds: 0,
     limit,
+    backend: 'memory',
   };
 }
 
 /**
- * Extract client IP from request headers.
+ * Primary edge-safe rate limit entrypoint.
+ * Uses Upstash Redis REST when configured; falls back to bounded memory store in dev/test
+ * (and emits a single warning in production so missing Redis config is never silent).
+ * Set RATE_LIMIT_FAIL_CLOSED=true to reject requests when the Redis backend errors out.
  */
-export function getClientIpFromHeaders(requestHeaders: Headers): string {
-  // Cloudflare Connecting IP header
-  const cfIp = requestHeaders.get('cf-connecting-ip');
-  if (cfIp) return cfIp.trim();
+export async function checkRateLimitAsync(
+  key: string,
+  limit: number,
+  windowMs: number
+): Promise<RateLimitResult> {
+  const upstash = getUpstashConfig();
 
-  // Standard X-Forwarded-For header (first entry is real client)
-  const xForwardedFor = requestHeaders.get('x-forwarded-for');
-  if (xForwardedFor) {
-    const ips = xForwardedFor.split(',');
-    if (ips.length > 0 && ips[0].trim()) {
-      return ips[0].trim();
+  if (upstash) {
+    try {
+      return await checkUpstashRateLimit(upstash, key, limit, windowMs);
+    } catch (err) {
+      console.error('[RateLimit] Distributed Upstash backend error:', err);
+      if (process.env.RATE_LIMIT_FAIL_CLOSED === 'true') {
+        const retryAfterSeconds = 30;
+        return {
+          success: false,
+          remaining: 0,
+          resetTime: Date.now() + retryAfterSeconds * 1000,
+          retryAfterSeconds,
+          limit,
+          backend: 'upstash-redis',
+        };
+      }
+      return checkRateLimit(key, limit, windowMs);
     }
   }
 
-  // X-Real-IP header
-  const xRealIp = requestHeaders.get('x-real-ip');
-  if (xRealIp) return xRealIp.trim();
+  if (process.env.NODE_ENV === 'production' && !hasWarnedMissingRedis) {
+    hasWarnedMissingRedis = true;
+    console.warn(
+      '[RateLimit] UPSTASH_REDIS_REST_URL/TOKEN not set — falling back to per-isolate memory store. ' +
+        'Configure Upstash Redis for distributed enforcement on Cloudflare Workers / serverless deployments.'
+    );
+  }
 
-  // Fallback
+  return checkRateLimit(key, limit, windowMs);
+}
+
+const IPV4_REGEX =
+  /^(?:(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/;
+const IPV6_REGEX = /^[0-9a-fA-F:]{2,39}$/;
+
+function parseValidIp(value: string | null): string | null {
+  if (!value) return null;
+  const candidate = value.trim();
+  if (!candidate || candidate.length > 45) return null;
+  if (IPV4_REGEX.test(candidate)) return candidate;
+  if (candidate.includes(':') && IPV6_REGEX.test(candidate)) return candidate;
+  return null;
+}
+
+/**
+ * Extract client IP strictly from trusted edge headers.
+ * - Always trusts `cf-connecting-ip` (injected by Cloudflare edge).
+ * - Only trusts `x-forwarded-for` / `x-real-ip` when `TRUST_PROXY_HEADERS=true`
+ *   to prevent trivial client header spoofing.
+ */
+export function getClientIpFromHeaders(requestHeaders: Headers): string {
+  const cfIp = parseValidIp(requestHeaders.get('cf-connecting-ip'));
+  if (cfIp) return cfIp;
+
+  if (process.env.TRUST_PROXY_HEADERS === 'true') {
+    const xForwardedFor = requestHeaders.get('x-forwarded-for');
+    if (xForwardedFor) {
+      const firstEntry = xForwardedFor.split(',')[0] ?? null;
+      const forwardedIp = parseValidIp(firstEntry);
+      if (forwardedIp) return forwardedIp;
+    }
+
+    const xRealIp = parseValidIp(requestHeaders.get('x-real-ip'));
+    if (xRealIp) return xRealIp;
+  }
+
   return '127.0.0.1';
 }
 
@@ -142,8 +261,9 @@ export async function getClientIp(): Promise<string> {
 }
 
 /**
- * Reset rate limit store (used in automated tests).
+ * Reset rate limit memory store and warning flag (used in automated tests).
  */
 export function clearRateLimitStore(): void {
-  rateLimitStore.clear();
+  memoryStore.clear();
+  hasWarnedMissingRedis = false;
 }

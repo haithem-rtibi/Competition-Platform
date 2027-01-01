@@ -4,7 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { GITHUB_REPO_REGEX, type Json } from '@competition/core';
 import { getServerSupabase, getAdminSupabase } from '../supabase-server';
 import { verifyTurnstileToken } from '../turnstile';
-import { checkRateLimit, RATE_LIMIT_CONFIGS, getClientIp } from '../security/rate-limit';
+import { checkRateLimitAsync, RATE_LIMIT_CONFIGS, getClientIp } from '../security/rate-limit';
 
 export interface SubmissionActionState {
   success: boolean;
@@ -98,7 +98,7 @@ export async function submitProjectAction(
 
   // Rate limiting check (20 updates per team/IP per hour)
   const clientIp = await getClientIp();
-  const rateLimit = checkRateLimit(
+  const rateLimit = await checkRateLimitAsync(
     `submission:${team.id}:${clientIp}`,
     RATE_LIMIT_CONFIGS.SUBMISSION.limit,
     RATE_LIMIT_CONFIGS.SUBMISSION.windowMs
