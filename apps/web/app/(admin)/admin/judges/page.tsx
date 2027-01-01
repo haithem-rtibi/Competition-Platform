@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '@/lib/supabase-server';
 import { JudgesManager, type JudgeItem, type ReviewSettingsData } from '@/components/admin/judges-manager';
 import { Gavel, ExternalLink } from 'lucide-react';

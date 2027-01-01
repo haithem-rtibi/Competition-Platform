@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '@/lib/supabase-server';
 import { SettingsScheduleForm } from '@/components/admin/settings-schedule-form';
 import { Calendar } from 'lucide-react';

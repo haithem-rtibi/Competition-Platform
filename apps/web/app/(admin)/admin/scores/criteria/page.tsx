@@ -1,9 +1,9 @@
-import React from 'react';
+
 import Link from 'next/link';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { CriteriaManager } from '@/components/leaderboard/criteria-manager';
 import { Button } from '@competition/ui';
-import { Sliders, ArrowLeft, Award } from 'lucide-react';
+import { Sliders, ArrowLeft, } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';
 

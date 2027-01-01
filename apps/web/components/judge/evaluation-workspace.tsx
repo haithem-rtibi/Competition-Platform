@@ -7,7 +7,6 @@ import {
   Card,
   CardHeader,
   CardTitle,
-  CardDescription,
   CardContent,
   Button,
   Input,
@@ -32,7 +31,6 @@ import {
   Unlock,
   ExternalLink,
   Sliders,
-  Sparkles,
   EyeOff,
   Save,
 } from 'lucide-react';

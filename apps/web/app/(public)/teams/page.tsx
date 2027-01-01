@@ -1,4 +1,4 @@
-import React from 'react';
+
 import Link from 'next/link';
 import { getServerSupabase } from '../../../lib/supabase-server';
 import { Card, CardHeader, CardTitle, CardContent, Badge, Button } from '@competition/ui';

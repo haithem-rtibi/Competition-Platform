@@ -2,7 +2,6 @@ import React from 'react';
 import Link from 'next/link';
 import {
   Database,
-  Calendar,
   Kanban,
   UserCheck,
   UploadCloud,
@@ -13,25 +12,9 @@ import {
   Terminal,
   Lock,
   Users,
-  Palette,
-  Bell,
-  Settings,
-  ListPlus,
-  Sliders,
-  Trophy,
-  CheckCircle2,
   AlertTriangle,
-  ArrowRight,
-  Code,
-  FileText,
-  Key,
   ShieldAlert,
   ExternalLink,
-  UserCog,
-  CheckCircle,
-  HelpCircle,
-  BookOpen,
-  FolderOpen,
   LayoutDashboard,
 } from 'lucide-react';
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import type { LeaderboardEntry } from '@competition/core';
 import { Badge, Button } from '@competition/ui';
 import { Trophy, Medal, Award, Users, ChevronRight, Crown } from 'lucide-react';

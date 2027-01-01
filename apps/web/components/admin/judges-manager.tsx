@@ -33,7 +33,6 @@ import {
   ShieldAlert,
   Sliders,
   AlertTriangle,
-  Info,
 } from 'lucide-react';
 import {
   createJudgeAction,

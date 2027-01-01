@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import type { CompetitionOrganizer } from '@competition/core';
 import {
   Card,
@@ -11,7 +11,7 @@ import {
   DialogFooter,
   Button,
 } from '@competition/ui';
-import { User, Mail, Sparkles, FileText, ChevronRight } from 'lucide-react';
+import { Mail, Sparkles, FileText, ChevronRight } from 'lucide-react';
 import { MarkdownRenderer } from '../common/markdown-renderer';
 
 interface OrganizerCardProps {

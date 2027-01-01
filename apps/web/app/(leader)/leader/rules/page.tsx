@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { redirect } from 'next/navigation';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { RulesList, type RuleItem } from '@/components/public/rules-list';

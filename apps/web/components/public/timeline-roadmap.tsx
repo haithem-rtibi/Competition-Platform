@@ -1,4 +1,4 @@
-import React from 'react';
+
 import type { CmsTimelineItem } from '@competition/core';
 import { Card, Badge } from '@competition/ui';
 import { Calendar, CheckCircle2, Flag } from 'lucide-react';

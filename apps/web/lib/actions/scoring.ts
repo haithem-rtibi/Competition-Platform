@@ -2,7 +2,6 @@
 
 import { revalidatePath } from 'next/cache';
 import { getServerSupabase } from '../supabase-server';
-import type { Json } from '@competition/core';
 
 export interface ScoringActionResult {
   success: boolean;

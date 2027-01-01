@@ -11,8 +11,6 @@ import {
   Trophy,
   BookOpen,
   LogOut,
-  ExternalLink,
-  ChevronRight,
 } from 'lucide-react';
 
 export const dynamic = 'force-dynamic';

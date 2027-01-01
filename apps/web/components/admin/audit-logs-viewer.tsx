@@ -17,7 +17,6 @@ import {
   Activity,
   Layers,
   AlertTriangle,
-  Calendar,
   X,
   CheckCircle2,
 } from 'lucide-react';
@@ -234,7 +233,9 @@ export function AuditLogsViewer({ logs, competitionId }: AuditLogsViewerProps) {
 
   const distinctActions = useMemo(() => {
     const set = new Set<string>();
-    logs.forEach((l) => set.add(l.action));
+    for (const l of logs) {
+      set.add(l.action);
+    }
     return Array.from(set).sort();
   }, [logs]);
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Button, Card, CardHeader, CardTitle, CardDescription, CardContent, Badge } from '@competition/ui';
 import { AddMemberDialog } from './add-member-dialog';
 import { EditMemberDialog, type EditableMember } from './edit-member-dialog';
@@ -13,7 +13,6 @@ import {
   Trash2,
   Mail,
   Briefcase,
-  AlertCircle,
 } from 'lucide-react';
 
 export interface RosterMember {

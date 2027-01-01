@@ -1,8 +1,8 @@
-import React from 'react';
+
 import Link from 'next/link';
 import { getServerSupabase } from '@/lib/supabase-server';
-import { Card, Badge, Button, Input } from '@competition/ui';
-import { Users, Search, Kanban, Mail } from 'lucide-react';
+import { Card, Badge, Button, } from '@competition/ui';
+import { Users, Kanban, Mail } from 'lucide-react';
 import { FormattedDate } from '@/components/common/client-date';
 
 export const dynamic = 'force-dynamic';

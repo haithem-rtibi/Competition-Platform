@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import type { LeaderboardEntry } from '@competition/core';
 import {
   Input,
@@ -13,7 +13,7 @@ import {
   TableHead,
   TableCell,
 } from '@competition/ui';
-import { Search, Trophy, Medal, Award, Users, ChevronRight } from 'lucide-react';
+import { Search, Trophy, Medal, Award, ChevronRight } from 'lucide-react';
 import { ScoreBreakdownDialog, type ScoreBreakdownCriteria } from './score-breakdown';
 
 interface RankingTableProps {

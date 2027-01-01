@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '@/lib/supabase-server';
 import { CmsLandingForm } from '@/components/admin/cms-landing-form';
 import type { CmsLandingContent } from '@competition/core';

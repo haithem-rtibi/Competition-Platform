@@ -1,18 +1,11 @@
 'use client';
 
-import React, { useState, useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { updateFeatureFlagAction } from '../../lib/actions/admin';
 import { Card, Badge, Alert } from '@competition/ui';
 import {
-  ToggleLeft,
   CheckCircle2,
   AlertCircle,
-  Loader2,
-  Trophy,
-  Users,
-  BookOpen,
-  Bell,
-  Wrench,
 } from 'lucide-react';
 import { AdminHelp } from './admin-help';
 

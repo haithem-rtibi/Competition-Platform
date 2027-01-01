@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '@/lib/supabase-server';
 import { SettingsCaptchaForm } from '@/components/admin/settings-captcha-form';
 import { ShieldAlert } from 'lucide-react';

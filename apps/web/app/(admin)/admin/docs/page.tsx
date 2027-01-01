@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { DocsManualViewer } from '@/components/admin/docs/docs-manual-viewer';
 
 export const dynamic = 'force-dynamic';

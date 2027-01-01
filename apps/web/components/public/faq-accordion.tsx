@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import type { CmsFaqItem } from '@competition/core';
 import { Card } from '@competition/ui';
 import { HelpCircle, ChevronDown } from 'lucide-react';
@@ -18,10 +18,10 @@ export function FaqAccordion({
   title = 'Frequently Asked Questions',
   subtitle = 'Everything you need to know about team eligibility, submission guidelines, and event logistics.',
 }: FaqAccordionProps) {
-  if (!faqs || faqs.length === 0) return null;
-
   // Track which FAQ items are open (first item open by default)
   const [openIndices, setOpenIndices] = useState<number[]>([0]);
+
+  if (!faqs || faqs.length === 0) return null;
 
   const toggleIndex = (index: number) => {
     setOpenIndices((prev) =>

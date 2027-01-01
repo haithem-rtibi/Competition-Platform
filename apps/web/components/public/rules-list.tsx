@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import { useState, useMemo } from 'react';
 import { Card, Input, Badge } from '@competition/ui';
-import { Search, ChevronDown, ChevronUp, BookOpen, AlertCircle } from 'lucide-react';
+import { Search, ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
 
 export interface RuleItem {
   id: string;

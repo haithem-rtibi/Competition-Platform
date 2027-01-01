@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Card, Button, Badge, Dialog, DialogContent, DialogHeader, DialogTitle } from '@competition/ui';
 import { MarkdownPreview } from '@/components/leader/markdown-preview';
-import { UploadCloud, ExternalLink, FileText, Calendar, Code } from 'lucide-react';
+import { ExternalLink, FileText, } from 'lucide-react';
 import { FormattedDate } from '../common/client-date';
 
 export interface SubmissionRow {

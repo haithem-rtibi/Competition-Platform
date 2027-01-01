@@ -1,6 +1,5 @@
 'use client';
 
-import React from 'react';
 import { Card, CardHeader, CardTitle, CardContent, Badge } from '@competition/ui';
 import { formatDateTimeInTimezone } from '@competition/core';
 import { Bell, AlertTriangle, Calendar } from 'lucide-react';

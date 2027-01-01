@@ -9,7 +9,6 @@ import {
   DialogDescription,
   DialogFooter,
   Button,
-  Badge,
 } from '@competition/ui';
 import { ArrowRightLeft, Loader2, AlertCircle, Users } from 'lucide-react';
 

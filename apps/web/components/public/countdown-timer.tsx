@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { getTimeRemaining, formatDateTimeInTimezone, type TimeRemaining } from '@competition/core';
 import { Card } from '@competition/ui';
 import { Clock, AlertCircle } from 'lucide-react';

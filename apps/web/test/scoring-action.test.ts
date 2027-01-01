@@ -2,7 +2,6 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import {
   submitScoreAction,
   upsertCriteriaAction,
-  deleteCriteriaAction,
   updateLeaderboardSettingsAction,
 } from '../lib/actions/scoring';
 

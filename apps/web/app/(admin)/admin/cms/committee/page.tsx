@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { getServerSupabase } from '@/lib/supabase-server';
 import { CmsOrganizersManager } from '@/components/admin/cms-organizers-manager';
 import type { CompetitionOrganizer } from '@competition/core';

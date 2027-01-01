@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { cookies } from 'next/headers';
 import { getServerSupabase } from '@/lib/supabase-server';
 import { SettingsGeneralForm } from '@/components/admin/settings-general-form';

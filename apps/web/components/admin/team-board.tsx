@@ -21,12 +21,10 @@ import {
   removeMemberAdminAction,
   renameTeamAction,
   confirmTeamAction,
-  rejectTeamAction,
 } from '../../lib/actions/admin';
 import {
   Input,
   Button,
-  Badge,
   Alert,
   Dialog,
   DialogContent,
@@ -37,14 +35,10 @@ import {
 } from '@competition/ui';
 import {
   Search,
-  Filter,
   Users,
   CheckCircle2,
   AlertCircle,
-  Plus,
-  RefreshCw,
   Loader2,
-  SlidersHorizontal,
 } from 'lucide-react';
 
 interface TeamBoardProps {
